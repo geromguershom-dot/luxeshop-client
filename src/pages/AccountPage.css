@@ -1,0 +1,95 @@
+.account-page { padding: 100px 0 60px; min-height: 100vh; }
+
+.account-header {
+  display: flex; align-items: center; gap: 24px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px;
+  margin-bottom: 20px; margin-top: 10px;
+}
+.account-avatar-wrap { position: relative; flex-shrink: 0; }
+.account-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brand); }
+.account-admin-badge {
+  position: absolute; bottom: -4px; right: -4px;
+  background: var(--accent); color: white;
+  font-size: 0.65rem; font-weight: 700;
+  padding: 2px 6px; border-radius: var(--radius-full);
+}
+.account-info { flex: 1; }
+.account-name { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+.account-email { color: var(--text-2); font-size: 0.9rem; margin-bottom: 4px; }
+.account-since { color: var(--text-3); font-size: 0.8rem; }
+.account-header-actions { display: flex; gap: 10px; }
+
+.account-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin-bottom: 28px;
+}
+.acc-stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; text-align: center;
+}
+.acc-stat span { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--brand); margin-bottom: 4px; }
+.acc-stat label { font-size: 0.8rem; color: var(--text-3); font-weight: 600; }
+
+.account-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-bottom: 28px; }
+.acc-tab {
+  padding: 12px 20px; background: none; border: none;
+  font-weight: 600; font-size: 0.9rem; color: var(--text-3);
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+  transition: all 0.2s; font-family: var(--font-body);
+}
+.acc-tab:hover { color: var(--text); }
+.acc-tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* Orders */
+.orders-list { display: flex; flex-direction: column; gap: 16px; }
+.order-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.order-card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.order-id { font-weight: 700; display: block; margin-bottom: 2px; }
+.order-date { font-size: 0.8rem; color: var(--text-3); }
+.order-status {
+  padding: 4px 12px; border-radius: var(--radius-full);
+  font-size: 0.78rem; font-weight: 700;
+}
+.order-items { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.order-item { display: flex; align-items: center; gap: 12px; }
+.order-item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: var(--bg-2); }
+.order-item span:nth-child(2) { flex: 1; font-size: 0.875rem; font-weight: 500; }
+.order-item span:nth-child(3) { font-size: 0.82rem; color: var(--text-3); }
+.order-item-price { font-weight: 700; font-size: 0.9rem; }
+.order-card-footer {
+  padding: 14px 20px; background: var(--bg-2);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.9rem; color: var(--text-2);
+}
+
+.orders-empty, .acc-placeholder {
+  text-align: center; padding: 60px 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.orders-empty span, .acc-placeholder span { font-size: 3rem; }
+.orders-empty h3, .acc-placeholder h3 { font-size: 1.2rem; font-weight: 700; }
+.orders-empty p, .acc-placeholder p { color: var(--text-3); }
+
+/* Settings */
+.acc-settings { max-width: 500px; }
+.settings-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.settings-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.settings-field { display: flex; flex-direction: column; gap: 6px; }
+.settings-field label { font-size: 0.85rem; font-weight: 600; color: var(--text-2); }
+
+@media (max-width: 768px) {
+  .account-header { flex-wrap: wrap; }
+  .account-stats { grid-template-columns: repeat(2, 1fr); }
+  .account-header-actions { width: 100%; }
+}
